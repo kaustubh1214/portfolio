@@ -1,10 +1,18 @@
-import { motion, useInView } from 'framer-motion'
+import { motion, useInView, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
 import { HiLightningBolt, HiPuzzle, HiChip, HiTrendingUp } from 'react-icons/hi'
 
 const About = () => {
     const ref = useRef(null)
+    const sectionRef = useRef(null)
     const isInView = useInView(ref, { once: true, margin: '-100px' })
+
+    const { scrollYProgress } = useScroll({
+        target: sectionRef,
+        offset: ['start end', 'end start']
+    })
+
+    const imageY = useTransform(scrollYProgress, [0, 1], [80, -80])
 
     const containerVariants = {
         hidden: { opacity: 0 },
@@ -17,11 +25,12 @@ const About = () => {
     }
 
     const itemVariants = {
-        hidden: { opacity: 0, y: 30 },
+        hidden: { opacity: 0, y: 40, filter: 'blur(8px)' },
         visible: {
             opacity: 1,
             y: 0,
-            transition: { duration: 0.6, ease: 'easeOut' },
+            filter: 'blur(0px)',
+            transition: { duration: 0.7, ease: [0.4, 0, 0.2, 1] },
         },
     }
 
@@ -53,7 +62,10 @@ const About = () => {
     ]
 
     return (
-        <section id="about" className="relative overflow-hidden">
+        <section id="about" ref={sectionRef} className="relative overflow-hidden">
+            {/* Chapter number */}
+            <div className="chapter-number">02</div>
+
             <div className="container-custom">
                 <motion.div
                     ref={ref}
@@ -63,6 +75,9 @@ const About = () => {
                 >
                     {/* Section Header */}
                     <motion.div variants={itemVariants} className="text-center mb-16">
+                        <p className="text-sm uppercase tracking-[0.3em] text-slate-500 mb-4 font-medium">
+                            Chapter II — The Origin Story
+                        </p>
                         <h2 className="section-title gradient-text">About Me</h2>
                         <p className="section-subtitle">
                             A passionate developer who turns ideas into impactful digital experiences
@@ -72,7 +87,7 @@ const About = () => {
                     <div className="grid lg:grid-cols-2 gap-12 items-center">
                         {/* Left Side - Image/Visual */}
                         <motion.div variants={itemVariants} className="relative">
-                            <div className="relative mx-auto w-full max-w-md">
+                            <motion.div style={{ y: imageY }} className="relative mx-auto w-full max-w-md">
                                 {/* Main Card */}
                                 <motion.div
                                     className="glass-card rounded-3xl p-8 relative z-10"
@@ -80,7 +95,7 @@ const About = () => {
                                     transition={{ duration: 0.3 }}
                                 >
                                     {/* Profile Visual */}
-                                    <div className="w-full aspect-square rounded-2xl bg-gradient-to-br from-violet-500 via-cyan-500 to-pink-500 p-1 mb-6">
+                                    <div className="w-full aspect-square rounded-2xl bg-gradient-to-br from-violet-500 via-cyan-500 to-pink-500 p-[2px] mb-6">
                                         <img
                                             src="/kaustubh.jpg"
                                             alt="Kaustubh Shinde"
@@ -90,48 +105,52 @@ const About = () => {
 
                                     {/* Quick Stats */}
                                     <div className="grid grid-cols-3 gap-4 text-center">
-                                        <div className="p-3 rounded-xl bg-gradient-to-br from-violet-50 to-violet-100">
-                                            <div className="text-2xl font-bold text-violet-600">2+</div>
-                                            <div className="text-xs text-slate-500">Years Exp.</div>
-                                        </div>
-                                        <div className="p-3 rounded-xl bg-gradient-to-br from-cyan-50 to-cyan-100">
-                                            <div className="text-2xl font-bold text-cyan-600">10+</div>
-                                            <div className="text-xs text-slate-500">Projects</div>
-                                        </div>
-                                        <div className="p-3 rounded-xl bg-gradient-to-br from-pink-50 to-pink-100">
-                                            <div className="text-2xl font-bold text-pink-600">5+</div>
-                                            <div className="text-xs text-slate-500">Clients</div>
-                                        </div>
+                                        {[
+                                            { value: '2+', label: 'Years Exp.', color: 'text-violet-400' },
+                                            { value: '10+', label: 'Projects', color: 'text-cyan-400' },
+                                            { value: '5+', label: 'Clients', color: 'text-pink-400' },
+                                        ].map((stat, i) => (
+                                            <motion.div
+                                                key={stat.label}
+                                                className="p-3 rounded-xl bg-white/5 border border-white/5"
+                                                initial={{ opacity: 0, scale: 0.8 }}
+                                                animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                                                transition={{ delay: 0.8 + i * 0.1 }}
+                                            >
+                                                <div className={`text-2xl font-bold ${stat.color}`}>{stat.value}</div>
+                                                <div className="text-xs text-slate-500">{stat.label}</div>
+                                            </motion.div>
+                                        ))}
                                     </div>
                                 </motion.div>
 
                                 {/* Decorative Elements */}
-                                <div className="absolute -top-4 -right-4 w-24 h-24 bg-gradient-to-br from-violet-400/20 to-cyan-400/20 rounded-full blur-2xl" />
-                                <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-gradient-to-br from-pink-400/20 to-orange-400/20 rounded-full blur-2xl" />
-                            </div>
+                                <div className="absolute -top-4 -right-4 w-32 h-32 bg-violet-500/10 rounded-full blur-3xl" />
+                                <div className="absolute -bottom-4 -left-4 w-40 h-40 bg-cyan-500/10 rounded-full blur-3xl" />
+                            </motion.div>
                         </motion.div>
 
                         {/* Right Side - Content */}
                         <motion.div variants={itemVariants} className="space-y-6">
                             <div className="space-y-4">
-                                <h3 className="text-3xl font-bold font-[Space_Grotesk] text-slate-800">
+                                <h3 className="text-3xl font-bold font-[Space_Grotesk] text-slate-200">
                                     Crafting Digital Experiences That Matter
                                 </h3>
-                                <p className="text-slate-600 leading-relaxed">
-                                    I'm <span className="font-semibold text-violet-600">Kaustubh Shinde</span>, an MCA student at
-                                    <span className="font-semibold text-cyan-600"> S.P.I.T. College</span>, Mumbai, with a deep passion
+                                <p className="text-slate-400 leading-relaxed">
+                                    I'm <span className="font-semibold text-violet-400">Kaustubh Shinde</span>, an MCA student at
+                                    <span className="font-semibold text-cyan-400"> S.P.I.T. College</span>, Mumbai, with a deep passion
                                     for building products that solve real-world problems.
                                 </p>
-                                <p className="text-slate-600 leading-relaxed">
-                                    With <span className="font-semibold">2+ years of professional experience</span> at
-                                    <span className="font-semibold text-violet-600"> Ikshvaku Solutions</span>, I've worked on
+                                <p className="text-slate-400 leading-relaxed">
+                                    With <span className="font-semibold text-slate-200">2+ years of professional experience</span> at
+                                    <span className="font-semibold text-violet-400"> Ikshvaku Solutions</span>, I've worked on
                                     full-stack development, APIs, databases, performance optimization, and delivered features
                                     that real users depend on every day.
                                 </p>
-                                <p className="text-slate-600 leading-relaxed">
-                                    My expertise spans across <span className="font-semibold text-cyan-600">MERN Stack, FastAPI,
+                                <p className="text-slate-400 leading-relaxed">
+                                    My expertise spans across <span className="font-semibold text-cyan-400">MERN Stack, FastAPI,
                                         React, Node.js</span>, and various databases. I'm particularly excited about
-                                    <span className="font-semibold text-pink-600"> AI integration</span> and building intelligent
+                                    <span className="font-semibold text-pink-400"> AI integration</span> and building intelligent
                                     systems that make a difference.
                                 </p>
                             </div>
@@ -147,10 +166,10 @@ const About = () => {
                                         transition={{ delay: 0.5 + index * 0.1 }}
                                         whileHover={{ scale: 1.05 }}
                                     >
-                                        <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center mb-3`}>
+                                        <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center mb-3 shadow-lg`}>
                                             <item.icon className="w-5 h-5 text-white" />
                                         </div>
-                                        <h4 className="font-semibold text-slate-800 mb-1">{item.title}</h4>
+                                        <h4 className="font-semibold text-slate-200 mb-1">{item.title}</h4>
                                         <p className="text-sm text-slate-500">{item.description}</p>
                                     </motion.div>
                                 ))}

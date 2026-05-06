@@ -82,11 +82,12 @@ const Contact = () => {
     }
 
     const itemVariants = {
-        hidden: { opacity: 0, y: 30 },
+        hidden: { opacity: 0, y: 40, filter: 'blur(8px)' },
         visible: {
             opacity: 1,
             y: 0,
-            transition: { duration: 0.6, ease: 'easeOut' },
+            filter: 'blur(0px)',
+            transition: { duration: 0.7, ease: [0.4, 0, 0.2, 1] },
         },
     }
 
@@ -115,13 +116,16 @@ const Contact = () => {
     ]
 
     const socials = [
-        { icon: FaGithub, href: 'https://github.com/kaustubhshinde', label: 'GitHub', color: 'hover:text-slate-800' },
-        { icon: FaLinkedin, href: 'https://linkedin.com/in/kaustubhshinde', label: 'LinkedIn', color: 'hover:text-blue-600' },
-        { icon: FaTwitter, href: 'https://twitter.com/kaustubhshinde', label: 'Twitter', color: 'hover:text-sky-500' },
+        { icon: FaGithub, href: 'https://github.com/kaustubhshinde', label: 'GitHub', color: 'hover:text-slate-200' },
+        { icon: FaLinkedin, href: 'https://linkedin.com/in/kaustubhshinde', label: 'LinkedIn', color: 'hover:text-blue-400' },
+        { icon: FaTwitter, href: 'https://twitter.com/kaustubhshinde', label: 'Twitter', color: 'hover:text-sky-400' },
     ]
 
     return (
         <section id="contact" className="relative overflow-hidden">
+            {/* Chapter number */}
+            <div className="chapter-number">07</div>
+
             <div className="container-custom">
                 <motion.div
                     ref={ref}
@@ -131,6 +135,9 @@ const Contact = () => {
                 >
                     {/* Section Header */}
                     <motion.div variants={itemVariants} className="text-center mb-16">
+                        <p className="text-sm uppercase tracking-[0.3em] text-slate-500 mb-4 font-medium">
+                            Chapter VII — The Next Chapter
+                        </p>
                         <h2 className="section-title gradient-text">Get In Touch</h2>
                         <p className="section-subtitle">
                             Have a project in mind or just want to chat? I'd love to hear from you!
@@ -141,10 +148,10 @@ const Contact = () => {
                         {/* Left Side - Contact Info */}
                         <motion.div variants={itemVariants} className="space-y-8">
                             <div>
-                                <h3 className="text-2xl font-bold font-[Space_Grotesk] text-slate-800 mb-4">
+                                <h3 className="text-2xl font-bold font-[Space_Grotesk] text-slate-200 mb-4">
                                     Let's Build Something Amazing Together
                                 </h3>
-                                <p className="text-slate-600 leading-relaxed">
+                                <p className="text-slate-400 leading-relaxed">
                                     Whether you have a project idea, want to collaborate, or just want to say hello,
                                     I'm always open to new opportunities and connections. Drop me a message and
                                     I'll get back to you as soon as possible!
@@ -164,14 +171,14 @@ const Contact = () => {
                                         {item.href ? (
                                             <a
                                                 href={item.href}
-                                                className="flex items-center gap-4 p-4 rounded-2xl glass-card hover:shadow-lg transition-all duration-300"
+                                                className="flex items-center gap-4 p-4 rounded-2xl glass-card hover:border-violet-500/20 transition-all duration-300"
                                             >
                                                 <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform`}>
                                                     <item.icon className="w-6 h-6 text-white" />
                                                 </div>
                                                 <div>
                                                     <p className="text-sm text-slate-500">{item.label}</p>
-                                                    <p className="font-semibold text-slate-800">{item.value}</p>
+                                                    <p className="font-semibold text-slate-200">{item.value}</p>
                                                 </div>
                                             </a>
                                         ) : (
@@ -181,7 +188,7 @@ const Contact = () => {
                                                 </div>
                                                 <div>
                                                     <p className="text-sm text-slate-500">{item.label}</p>
-                                                    <p className="font-semibold text-slate-800">{item.value}</p>
+                                                    <p className="font-semibold text-slate-200">{item.value}</p>
                                                 </div>
                                             </div>
                                         )}
@@ -221,7 +228,7 @@ const Contact = () => {
                         <motion.div variants={itemVariants}>
                             <div className="relative">
                                 {/* Gradient Border Effect */}
-                                <div className="absolute -inset-1 bg-gradient-to-r from-violet-500 via-cyan-500 to-pink-500 rounded-3xl opacity-30 blur-sm" />
+                                <div className="absolute -inset-[1px] bg-gradient-to-r from-violet-500/30 via-cyan-500/30 to-pink-500/30 rounded-3xl blur-sm" />
 
                                 <form
                                     ref={formRef}
@@ -230,7 +237,7 @@ const Contact = () => {
                                 >
                                     {/* Name Input */}
                                     <div>
-                                        <label htmlFor="name" className="block text-sm font-medium text-slate-700 mb-2">
+                                        <label htmlFor="name" className="block text-sm font-medium text-slate-300 mb-2">
                                             Your Name
                                         </label>
                                         <input
@@ -247,7 +254,7 @@ const Contact = () => {
 
                                     {/* Email Input */}
                                     <div>
-                                        <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-2">
+                                        <label htmlFor="email" className="block text-sm font-medium text-slate-300 mb-2">
                                             Email Address
                                         </label>
                                         <input
@@ -264,7 +271,7 @@ const Contact = () => {
 
                                     {/* Subject Input */}
                                     <div>
-                                        <label htmlFor="subject" className="block text-sm font-medium text-slate-700 mb-2">
+                                        <label htmlFor="subject" className="block text-sm font-medium text-slate-300 mb-2">
                                             Subject
                                         </label>
                                         <input
@@ -281,7 +288,7 @@ const Contact = () => {
 
                                     {/* Message Input */}
                                     <div>
-                                        <label htmlFor="message" className="block text-sm font-medium text-slate-700 mb-2">
+                                        <label htmlFor="message" className="block text-sm font-medium text-slate-300 mb-2">
                                             Message
                                         </label>
                                         <textarea
@@ -302,8 +309,8 @@ const Contact = () => {
                                             initial={{ opacity: 0, y: -10 }}
                                             animate={{ opacity: 1, y: 0 }}
                                             className={`flex items-center gap-2 p-4 rounded-xl ${status.type === 'success'
-                                                ? 'bg-green-50 text-green-700 border border-green-200'
-                                                : 'bg-red-50 text-red-700 border border-red-200'
+                                                ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
+                                                : 'bg-red-500/10 text-red-400 border border-red-500/20'
                                                 }`}
                                         >
                                             {status.type === 'success' ? (

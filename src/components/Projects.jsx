@@ -11,6 +11,7 @@ const projects = [
         description: 'A revolutionary AI system where users can talk to a lawyer-like AI after an incident. The system intelligently asks relevant follow-up questions, gathers structured case details, and generates professional legal documents and personalized guidance.',
         image: null,
         gradient: 'from-violet-600 via-purple-600 to-indigo-600',
+        glowColor: 'rgba(167, 139, 250, 0.15)',
         technologies: [
             { name: 'React', icon: SiReact },
             { name: 'FastAPI', icon: SiFastapi },
@@ -35,6 +36,7 @@ const projects = [
         description: 'A comprehensive WordPress-based travel website featuring stunning destinations, tour packages, and seamless booking experiences for travelers seeking their next adventure.',
         image: null,
         gradient: 'from-cyan-500 via-teal-500 to-emerald-500',
+        glowColor: 'rgba(34, 211, 238, 0.12)',
         technologies: [
             { name: 'WordPress', icon: SiWordpress },
         ],
@@ -54,6 +56,7 @@ const projects = [
         description: 'An elegant Shopify-powered luxury jewellery e-commerce store featuring exquisite collections, sophisticated design, and seamless shopping experience for discerning customers.',
         image: null,
         gradient: 'from-pink-500 via-rose-500 to-red-500',
+        glowColor: 'rgba(244, 114, 182, 0.12)',
         technologies: [
             { name: 'Shopify', icon: SiShopify },
         ],
@@ -73,6 +76,7 @@ const projects = [
         description: 'A dynamic WordPress gaming content platform featuring gaming news, reviews, tutorials, and community engagement for passionate gamers worldwide.',
         image: null,
         gradient: 'from-orange-500 via-amber-500 to-yellow-500',
+        glowColor: 'rgba(251, 146, 60, 0.12)',
         technologies: [
             { name: 'WordPress', icon: SiWordpress },
         ],
@@ -92,6 +96,7 @@ const projects = [
         description: 'A mobile application built to easily track daily expenses locally. Features include intuitive charts for data visualization, CSV export functionality, and secure authentication originally using Supabase, now migrated to local SQLite for complete data privacy.',
         image: null,
         gradient: 'from-blue-500 via-indigo-500 to-cyan-500',
+        glowColor: 'rgba(99, 102, 241, 0.12)',
         technologies: [
             { name: 'Flutter', icon: SiFlutter },
             { name: 'SQLite', icon: SiSqlite },
@@ -115,9 +120,9 @@ const ProjectCard = ({ project, index, isInView }) => {
     if (project.featured) {
         return (
             <motion.div
-                initial={{ opacity: 0, y: 50 }}
-                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
+                initial={{ opacity: 0, y: 60 }}
+                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 60 }}
+                transition={{ duration: 0.8, delay: index * 0.1, ease: [0.4, 0, 0.2, 1] }}
                 className="col-span-full mb-12"
             >
                 <div
@@ -127,7 +132,7 @@ const ProjectCard = ({ project, index, isInView }) => {
                 >
                     {/* Featured Badge */}
                     <motion.div
-                        className="absolute -top-4 left-8 z-20 flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-violet-600 to-purple-600 rounded-full text-white text-sm font-semibold shadow-lg"
+                        className="absolute -top-4 left-8 z-20 flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-violet-600 to-purple-600 rounded-full text-white text-sm font-semibold shadow-lg shadow-violet-500/30"
                         initial={{ opacity: 0, y: -20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.5 }}
@@ -141,6 +146,7 @@ const ProjectCard = ({ project, index, isInView }) => {
                         className="glass-card rounded-3xl overflow-hidden"
                         whileHover={{ scale: 1.01 }}
                         transition={{ duration: 0.3 }}
+                        style={{ boxShadow: isHovered ? `0 0 80px ${project.glowColor}` : 'none' }}
                     >
                         <div className="grid lg:grid-cols-2 gap-0">
                             {/* Visual Side */}
@@ -173,7 +179,7 @@ const ProjectCard = ({ project, index, isInView }) => {
 
                             {/* Content Side */}
                             <div className="p-8 lg:p-12 flex flex-col justify-center">
-                                <p className="text-slate-600 leading-relaxed mb-6">
+                                <p className="text-slate-400 leading-relaxed mb-6">
                                     {project.description}
                                 </p>
 
@@ -182,11 +188,11 @@ const ProjectCard = ({ project, index, isInView }) => {
                                     {project.technologies.map((tech) => (
                                         <motion.div
                                             key={tech.name}
-                                            className="flex items-center gap-2 px-3 py-2 rounded-full bg-gradient-to-r from-violet-50 to-purple-50 border border-violet-100"
+                                            className="flex items-center gap-2 px-3 py-2 rounded-full bg-violet-500/10 border border-violet-500/20"
                                             whileHover={{ scale: 1.05 }}
                                         >
-                                            <tech.icon className="w-4 h-4 text-violet-600" />
-                                            <span className="text-sm font-medium text-violet-700">{tech.name}</span>
+                                            <tech.icon className="w-4 h-4 text-violet-400" />
+                                            <span className="text-sm font-medium text-violet-300">{tech.name}</span>
                                         </motion.div>
                                     ))}
                                 </div>
@@ -199,7 +205,7 @@ const ProjectCard = ({ project, index, isInView }) => {
                                             initial={{ opacity: 0, x: -20 }}
                                             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
                                             transition={{ delay: 0.6 + i * 0.1 }}
-                                            className="flex items-center gap-2 text-sm text-slate-600"
+                                            className="flex items-center gap-2 text-sm text-slate-400"
                                         >
                                             <div className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-violet-500 to-purple-500" />
                                             {feature}
@@ -221,7 +227,7 @@ const ProjectCard = ({ project, index, isInView }) => {
                                     {project.githubUrl && (
                                         <motion.a
                                             href={project.githubUrl}
-                                            className="px-6 py-3 rounded-full glass-card text-slate-700 font-semibold flex items-center gap-2 text-sm hover:shadow-lg transition-all"
+                                            className="px-6 py-3 rounded-full glass-card text-slate-300 font-semibold flex items-center gap-2 text-sm hover:text-white transition-all"
                                             whileHover={{ scale: 1.05 }}
                                             whileTap={{ scale: 0.95 }}
                                         >
@@ -233,7 +239,7 @@ const ProjectCard = ({ project, index, isInView }) => {
                                         <motion.a
                                             href={project.downloadUrl}
                                             download
-                                            className="px-6 py-3 rounded-full glass-card text-slate-700 font-semibold flex items-center gap-2 text-sm hover:shadow-lg transition-all"
+                                            className="px-6 py-3 rounded-full glass-card text-slate-300 font-semibold flex items-center gap-2 text-sm hover:text-white transition-all"
                                             whileHover={{ scale: 1.05 }}
                                             whileTap={{ scale: 0.95 }}
                                         >
@@ -252,9 +258,9 @@ const ProjectCard = ({ project, index, isInView }) => {
 
     return (
         <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-            transition={{ duration: 0.6, delay: index * 0.1 }}
+            initial={{ opacity: 0, y: 60 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 60 }}
+            transition={{ duration: 0.7, delay: index * 0.1, ease: [0.4, 0, 0.2, 1] }}
             className="group"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
@@ -262,13 +268,14 @@ const ProjectCard = ({ project, index, isInView }) => {
             <motion.div
                 className="glass-card rounded-3xl overflow-hidden h-full hover-card"
                 whileHover={{ scale: 1.02 }}
+                style={{ boxShadow: isHovered ? `0 0 60px ${project.glowColor}` : 'none' }}
             >
                 {/* Visual Header */}
                 <div className={`relative h-48 bg-gradient-to-br ${project.gradient} p-6 flex items-center justify-center overflow-hidden`}>
                     <motion.div
-                        className="absolute inset-0 bg-black/10"
+                        className="absolute inset-0 bg-black/20"
                         initial={{ opacity: 0 }}
-                        animate={{ opacity: isHovered ? 0.2 : 0 }}
+                        animate={{ opacity: isHovered ? 0.1 : 0 }}
                     />
                     {(() => {
                         const IconComponent = project.technologies[0].icon
@@ -286,11 +293,11 @@ const ProjectCard = ({ project, index, isInView }) => {
 
                 {/* Content */}
                 <div className="p-6">
-                    <h3 className="text-xl font-bold font-[Space_Grotesk] text-slate-800 mb-1">
+                    <h3 className="text-xl font-bold font-[Space_Grotesk] text-slate-200 mb-1">
                         {project.title}
                     </h3>
                     <p className="text-sm text-slate-500 mb-4">{project.subtitle}</p>
-                    <p className="text-slate-600 text-sm leading-relaxed mb-4 line-clamp-3">
+                    <p className="text-slate-400 text-sm leading-relaxed mb-4 line-clamp-3">
                         {project.description}
                     </p>
 
@@ -299,7 +306,7 @@ const ProjectCard = ({ project, index, isInView }) => {
                         {project.technologies.map((tech) => (
                             <span
                                 key={tech.name}
-                                className="text-xs px-2 py-1 rounded-full bg-slate-100 text-slate-600"
+                                className="text-xs px-2 py-1 rounded-full bg-white/5 text-slate-400 border border-white/5"
                             >
                                 {tech.name}
                             </span>
@@ -320,7 +327,7 @@ const ProjectCard = ({ project, index, isInView }) => {
                     <div className="flex items-center gap-4">
                         <motion.a
                             href={project.demoUrl}
-                            className="inline-flex items-center gap-2 text-sm font-semibold text-violet-600 hover:text-violet-700 transition-colors group/link"
+                            className="inline-flex items-center gap-2 text-sm font-semibold text-violet-400 hover:text-violet-300 transition-colors group/link"
                             whileHover={{ x: 5 }}
                         >
                             View Project
@@ -330,7 +337,7 @@ const ProjectCard = ({ project, index, isInView }) => {
                             <motion.a
                                 href={project.downloadUrl}
                                 download
-                                className="inline-flex items-center gap-2 text-sm font-semibold text-violet-600 hover:text-violet-700 transition-colors group/link"
+                                className="inline-flex items-center gap-2 text-sm font-semibold text-violet-400 hover:text-violet-300 transition-colors group/link"
                                 whileHover={{ x: 5 }}
                             >
                                 Download APK
@@ -350,6 +357,9 @@ const Projects = () => {
 
     return (
         <section id="projects" className="relative overflow-hidden">
+            {/* Chapter number */}
+            <div className="chapter-number">04</div>
+
             <div className="container-custom">
                 <motion.div ref={ref}>
                     {/* Section Header */}
@@ -359,6 +369,9 @@ const Projects = () => {
                         transition={{ duration: 0.6 }}
                         className="text-center mb-16"
                     >
+                        <p className="text-sm uppercase tracking-[0.3em] text-slate-500 mb-4 font-medium">
+                            Chapter IV — The Creations
+                        </p>
                         <h2 className="section-title gradient-text">Featured Projects</h2>
                         <p className="section-subtitle">
                             Real products I've built that solve actual problems and deliver value

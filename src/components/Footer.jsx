@@ -25,9 +25,9 @@ const Footer = () => {
     return (
         <footer className="relative overflow-hidden">
             {/* Top Gradient Border */}
-            <div className="h-1 bg-gradient-to-r from-violet-500 via-cyan-500 to-pink-500" />
+            <div className="h-px bg-gradient-to-r from-transparent via-violet-500/40 to-transparent" />
 
-            <div className="glass py-12">
+            <div className="bg-[#0a0a0f]/80 backdrop-blur-xl py-12">
                 <div className="container-custom">
                     <div className="grid md:grid-cols-3 gap-8 items-center mb-8">
                         {/* Logo & Description */}
@@ -37,7 +37,7 @@ const Footer = () => {
                                 className="inline-flex items-center gap-2 mb-4"
                                 whileHover={{ scale: 1.05 }}
                             >
-                                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 via-cyan-500 to-pink-500 flex items-center justify-center shadow-lg">
+                                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 via-cyan-500 to-pink-500 flex items-center justify-center shadow-lg shadow-violet-500/20">
                                     <span className="text-white font-bold text-lg font-[Space_Grotesk]">K</span>
                                 </div>
                                 <span className="text-xl font-bold font-[Space_Grotesk] gradient-text">
@@ -55,7 +55,7 @@ const Footer = () => {
                                 <motion.a
                                     key={link.name}
                                     href={link.href}
-                                    className="text-sm text-slate-500 hover:text-violet-600 transition-colors"
+                                    className="text-sm text-slate-500 hover:text-violet-400 transition-colors"
                                     whileHover={{ y: -2 }}
                                 >
                                     {link.name}
@@ -71,7 +71,7 @@ const Footer = () => {
                                     href={social.href}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="p-3 rounded-xl glass-card text-slate-500 hover:text-violet-600 transition-all duration-300"
+                                    className="p-3 rounded-xl glass-card text-slate-500 hover:text-violet-400 transition-all duration-300"
                                     whileHover={{ scale: 1.1, y: -3 }}
                                     whileTap={{ scale: 0.95 }}
                                     aria-label={social.label}
@@ -83,7 +83,7 @@ const Footer = () => {
                     </div>
 
                     {/* Divider */}
-                    <div className="h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent mb-8" />
+                    <div className="h-px bg-gradient-to-r from-transparent via-white/5 to-transparent mb-8" />
 
                     {/* Bottom Section */}
                     <div className="flex flex-col md:flex-row items-center justify-between gap-4">
@@ -108,7 +108,7 @@ const Footer = () => {
             {/* Scroll to Top Button */}
             <motion.button
                 onClick={scrollToTop}
-                className="fixed bottom-8 right-8 p-4 rounded-full gradient-btn shadow-xl z-50"
+                className="fixed bottom-8 right-8 p-4 rounded-full gradient-btn shadow-xl shadow-violet-500/20 z-50"
                 initial={{ opacity: 0, y: 100 }}
                 animate={{ opacity: 1, y: 0 }}
                 whileHover={{ scale: 1.1 }}
