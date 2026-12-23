@@ -175,7 +175,7 @@ const OpeningStory = () => {
       else if (dive < 0.72) scene = 'hero'
       else if (sky > 0.6) scene = 'harbour'
       // Further down, <Signal> takes over
-      if (raw < m.end + H - 60 && root.dataset.scene !== scene) root.dataset.scene = scene
+      if (raw < m.end + H - 44 && root.dataset.scene !== scene) root.dataset.scene = scene
     }
     drawRef.current = draw
 
