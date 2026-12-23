@@ -33,7 +33,7 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className={`nav${solid || open ? ' is-solid' : ''}`}>
+      <nav className={`nav${solid || open ? ' is-solid' : ''}${open ? ' is-open' : ''}`}>
         <a href="#hero" className="nav__brand" onClick={() => setOpen(false)}>
           Kaustubh Shinde
         </a>

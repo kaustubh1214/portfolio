@@ -1,5 +1,7 @@
-const Hero = () => (
-  <section id="hero" data-index="0" className="hero">
+import CupScene from '../story/CupScene'
+
+export const HeroContent = () => (
+  <>
     <div className="hero__watermark" aria-hidden="true">
       K
     </div>
@@ -27,11 +29,12 @@ const Hero = () => (
         </p>
 
         <h1 className="hero__title hero-up" style={{ animationDelay: '.12s' }}>
-          Kaustubh
-          <br />
-          <span className="hero__name-accent">
-            Shinde
-            <span className="hero__circle" aria-hidden="true" />
+          <span className="hero__line hero__line--first">Kaustubh</span>{' '}
+          <span className="hero__line hero__line--last">
+            <span className="hero__name-accent">
+              Shinde
+              <span className="hero__circle" aria-hidden="true" />
+            </span>
           </span>
         </h1>
 
@@ -63,6 +66,14 @@ const Hero = () => (
         </div>
       </div>
     </div>
+  </>
+)
+
+/** Calm version, used when the scroll story is off. */
+const Hero = () => (
+  <section id="hero" data-index="0" className="hero">
+    <CupScene className="cup-scene--still" viewBox="-190 -160 380 620" />
+    <HeroContent />
   </section>
 )
 

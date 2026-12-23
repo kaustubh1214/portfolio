@@ -3,6 +3,8 @@ import Navbar from './components/Navbar'
 import ScrollRail from './components/ScrollRail'
 import Hero from './components/Hero'
 import About from './components/About'
+import OpeningStory from './story/OpeningStory'
+import { useCalmMode } from './hooks/useCalmMode'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
 import Experience from './components/Experience'
@@ -11,6 +13,8 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 
 function App() {
+  const calm = useCalmMode()
+
   useEffect(() => {
     // Clear hash and scroll to top on refresh
     if (window.location.hash) {
@@ -22,11 +26,17 @@ function App() {
   return (
     <div className="page">
       <Navbar />
-      <ScrollRail />
+      <ScrollRail key={calm ? 'calm' : 'story'} />
 
       <main>
-        <Hero />
-        <About />
+        {calm ? (
+          <>
+            <Hero />
+            <About />
+          </>
+        ) : (
+          <OpeningStory />
+        )}
         <Skills />
         <Projects />
         <Experience />

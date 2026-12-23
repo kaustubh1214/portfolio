@@ -117,7 +117,7 @@ ul {
 /* ---------- Page shell ---------- */
 .page {
   position: relative;
-  overflow-x: hidden;
+  overflow-x: clip; /* `hidden` would stop the story from pinning */
   background-color: var(--paper);
   background-image: radial-gradient(rgba(24, 23, 28, 0.055) 1px, transparent 1px);
   background-size: 26px 26px;
@@ -363,7 +363,6 @@ ul {
   transform: translateY(-50%);
   z-index: 40;
   display: flex;
-  flex-direction: column;
   align-items: center;
   gap: 14px;
   writing-mode: vertical-rl;

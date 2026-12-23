@@ -1,0 +1,362 @@
+/* ==========================================================================
+   Scroll story — "One Cup"
+   Scenes: paper (hero) · coffee (about) · harbour (the drawing on the cup)
+   ========================================================================== */
+.story {
+  position: relative;
+  --coffee: #2a1810;
+  --water-deep: #1f6f6d;
+}
+
+.story__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh; /* stays put when phone toolbars collapse */
+  overflow: hidden;
+}
+
+/* Invisible markers: menu targets, and which section the side rail shows. */
+.story__mark,
+.story__anchor {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  pointer-events: none;
+}
+.story__mark--hero {
+  top: 0;
+  height: var(--about-top, 50%);
+}
+.story__mark--about {
+  top: var(--about-top, 50%);
+  bottom: 0;
+}
+.story__anchor {
+  top: var(--about-anchor, 50%);
+  height: 1px;
+}
+
+/* ---------- Cup ---------- */
+.cup-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cup-scene--still {
+  inset: auto;
+  right: clamp(24px, 9vw, 150px);
+  bottom: 8%;
+  width: min(30vw, 380px);
+  height: 62%;
+  overflow: visible;
+}
+
+.cup-mono {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 32px;
+  fill: #b5482e;
+}
+
+@keyframes steam {
+  0% {
+    stroke-dashoffset: 150;
+    opacity: 0;
+  }
+  35%,
+  60% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -110;
+    opacity: 0;
+  }
+}
+@keyframes sway {
+  from {
+    transform: rotate(-2.5deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+@keyframes bob {
+  from {
+    transform: translateY(-0.5px) rotate(-1.5deg);
+  }
+  to {
+    transform: translateY(0.8px) rotate(1.8deg);
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateX(-3px);
+  }
+  to {
+    transform: translateX(3px);
+  }
+}
+
+.steam {
+  stroke-dasharray: 110 150;
+  animation: steam 4.5s ease-in-out infinite;
+}
+.sway {
+  animation: sway 4s ease-in-out infinite alternate;
+}
+.bob {
+  animation: bob 2.8s ease-in-out infinite alternate;
+}
+.ripples {
+  animation: drift 5s ease-in-out infinite alternate;
+}
+
+.is-moving :is(.steam, .sway, .bob, .ripples) {
+  animation-play-state: paused;
+}
+
+/* ---------- Hero, pinned ---------- */
+.hero--story {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+  padding-top: 84px;
+  padding-bottom: 24px;
+}
+
+.hero__line {
+  display: block;
+}
+
+.hero--story .hero__line {
+  width: fit-content;
+}
+.hero--story .hero__line--first {
+  transform: translateX(calc(var(--out, 0) * -46vw));
+}
+.hero--story .hero__line--last {
+  transform: translateX(calc(var(--out, 0) * 30vw)) rotate(calc(var(--out, 0) * -5deg));
+}
+.hero--story .hero__desc,
+.hero--story .hero__actions,
+.hero--story .hero__meta {
+  translate: 0 calc(var(--out, 0) * 90px);
+}
+
+/* Fit one screen on short laptops, keeping the original sizes on taller ones. */
+.hero--story .hero__kicker {
+  margin-bottom: min(28px, 3vh);
+}
+.hero--story .hero__title {
+  font-size: clamp(52px, min(10vw, 17vh), 132px);
+}
+.hero--story .hero__desc {
+  max-width: min(640px, 48vw);
+  margin-top: min(32px, 3.6vh);
+  font-size: clamp(16px, min(1.6vw, 2.5vh), 20px);
+}
+.hero--story .hero__actions {
+  margin-top: min(44px, 4.4vh);
+}
+.hero--story .hero__meta {
+  margin-top: min(64px, 5vh);
+}
+
+.hero--story :is(.hero__corner--tl, .hero__corner--tr) {
+  top: 84px;
+}
+.hero--story :is(.hero__corner--bl, .hero__corner--br) {
+  bottom: 16px;
+}
+
+/* Beside the cup rather than on top of it. */
+.hero--story .hero__stamp {
+  right: min(40vw, 100vw - 670px); /* never over the intro line */
+}
+
+/* ---------- About, inside the coffee ---------- */
+.about-scene {
+  --ink: #f8ecdb;
+  --accent: #ea9468;
+  --ink-70: rgba(248, 236, 219, 0.82);
+  --ink-55: rgba(248, 236, 219, 0.68);
+  --ink-50: rgba(248, 236, 219, 0.66);
+  --rule: rgba(248, 236, 219, 0.2);
+
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 88px var(--gutter) 32px;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.about-scene > * {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+}
+
+.about-scene .eyebrow,
+.about-scene .about__body,
+.about-scene .photo-caption {
+  opacity: var(--words, 0);
+}
+.about-scene .about__body > * {
+  transform: translateY(calc(var(--rise, 0) * 70px));
+}
+.about-scene .about__body > :nth-child(n + 3) {
+  transform: translateY(calc(var(--rise, 0) * 130px));
+}
+.about-scene .about__body > :nth-child(n + 5) {
+  transform: translateY(calc(var(--rise, 0) * 200px));
+}
+
+.about-scene .photo-card {
+  transform-origin: 0 0;
+  transition: none;
+  /* Whole card fits beside the text on short laptops. */
+  max-width: min(100%, calc((100vh - 300px) * 0.82));
+  max-width: min(100%, calc((100lvh - 300px) * 0.82));
+  margin-inline: auto;
+}
+.about-scene .photo-caption {
+  max-width: min(100%, calc((100vh - 300px) * 0.82));
+  margin-inline: auto;
+}
+
+/* ---------- Shoreline: from the harbour back to paper ---------- */
+.shore {
+  position: relative;
+  line-height: 0;
+}
+.shore svg {
+  width: 100%;
+  height: clamp(70px, 11vw, 150px);
+}
+.shore__water {
+  fill: #1f6f6d;
+}
+.shore__foam {
+  fill: #cfeee3;
+}
+.shore__wet {
+  fill: #ecdcc2;
+}
+.shore + .section {
+  border-top: 0;
+  padding-top: clamp(40px, 6vw, 72px);
+}
+
+/* ---------- Menu and rail take on the scene's colours ---------- */
+.nav__brand,
+.nav__link,
+.nav .pill,
+.rail,
+.rail__line {
+  transition: color 0.4s ease, background 0.4s ease, border-color 0.4s ease;
+}
+
+/* Nothing scrolls under the bar while a scene is pinned, so skip the costly blur. */
+:root:is([data-scene='hero'], [data-scene='harbour']) .nav.is-solid:not(.is-open) {
+  background: transparent;
+  border-bottom-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+:root[data-scene='harbour'] .nav .nav__link {
+  color: rgba(24, 23, 28, 0.78);
+}
+:root[data-scene='harbour'] .rail {
+  color: rgba(24, 23, 28, 0.75);
+}
+
+:root[data-scene='coffee'] .nav.is-solid:not(.is-open) {
+  background: rgba(42, 24, 16, 0.84);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom-color: rgba(248, 236, 219, 0.12);
+}
+:root[data-scene='coffee'] .nav:not(.is-open) :is(.nav__brand, .pill) {
+  color: #f8ecdb;
+}
+:root[data-scene='coffee'] .nav:not(.is-open) .nav__link {
+  color: rgba(248, 236, 219, 0.75);
+}
+:root[data-scene='coffee'] .nav:not(.is-open) .pill {
+  border-color: rgba(234, 148, 104, 0.6);
+  background: rgba(234, 148, 104, 0.14);
+}
+:root[data-scene='coffee'] .nav:not(.is-open) a:hover {
+  color: #ea9468;
+}
+:root[data-scene='coffee'] .rail {
+  color: rgba(248, 236, 219, 0.7);
+}
+:root[data-scene='coffee'] .rail__line {
+  background: rgba(248, 236, 219, 0.3);
+}
+
+/* ---------- Phones and tablets ---------- */
+@media (max-width: 860px) {
+  .cup-scene--still {
+    display: none;
+  }
+
+  .hero--story {
+    justify-content: flex-start;
+    padding-top: clamp(92px, 14vh, 130px);
+  }
+  .hero--story .hero__desc {
+    max-width: 640px;
+  }
+
+  /* Read first, then arrive at the photo we fly into. */
+  .about-scene {
+    justify-content: flex-start;
+    padding-bottom: 12vh;
+  }
+  .about-scene .about__grid > :first-child {
+    order: 2;
+  }
+  .about-scene .photo-card,
+  .about-scene .photo-caption {
+    max-width: 380px;
+  }
+}
+
+@media (max-width: 640px) {
+  /* The kicker and intro already say the rest; leave room for the cup. */
+  .hero--story .hero__meta span:not(:last-child) {
+    display: none;
+  }
+}
+
+@media (min-width: 861px) {
+  /* Calm version: keep the intro clear of the still cup. */
+  .cup-scene--still ~ .wrap .hero__desc {
+    max-width: min(640px, 48vw);
+  }
+  .cup-scene--still ~ .hero__stamp {
+    right: min(40vw, 100vw - 670px); /* never over the intro line */
+  }
+}
+
+@media (max-width: 1179px) {
+  .hero__stamp {
+    display: none;
+  }
+}

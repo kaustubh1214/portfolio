@@ -6,16 +6,11 @@ import { useEffect, useRef, useState } from 'react'
  */
 export function useReveal(options) {
   const ref = useRef(null)
-  const [revealed, setRevealed] = useState(false)
+  const [revealed, setRevealed] = useState(() => typeof IntersectionObserver === 'undefined')
 
   useEffect(() => {
     const el = ref.current
-    if (!el) return
-
-    if (typeof IntersectionObserver === 'undefined') {
-      setRevealed(true)
-      return
-    }
+    if (!el || typeof IntersectionObserver === 'undefined') return
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -58,7 +53,8 @@ export function useActiveSection() {
           if (!Number.isNaN(idx)) setActiveIndex(idx)
         })
       },
-      { threshold: 0.15, rootMargin: '-12% 0px -40% 0px' }
+      // A line across the middle of the screen: works for sections of any height.
+      { threshold: 0, rootMargin: '-50% 0px -50% 0px' }
     )
 
     sections.forEach((el) => observer.observe(el))
