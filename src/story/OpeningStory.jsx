@@ -1,16 +1,10 @@
 import { useLayoutEffect, useRef } from 'react'
-import { useMotionValueEvent, useScroll, useSpring } from 'framer-motion'
 import { HeroContent } from '../components/Hero'
 import { AboutContent } from '../components/About'
 import CupScene from './CupScene'
+import { clamp, easeOut, lerp, smooth, span, zoom } from './math'
+import { useSmoothScroll } from './useScrollScene'
 import { COFFEE_R, PHI_REST, RIM, cupParts, poseCup } from './cupPose'
-
-const clamp = (n, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, n))
-const span = (n, from, to) => clamp((n - from) / (to - from))
-const lerp = (a, b, t) => a + (b - a) * t
-const zoom = (a, b, t) => a * Math.pow(b / a, t) // equal steps feel like equal zoom
-const smooth = (t) => t * t * (3 - 2 * t)
-const easeOut = (t) => 1 - Math.pow(1 - t, 3)
 
 // Where the paper cup sits inside /kaustubh.jpg, as fractions of the shown image width.
 const PHOTO_CUP = { x: 0.4677, y: 0.9385, rim: 0.0525 }
@@ -79,9 +73,7 @@ const OpeningStory = () => {
   const photoRef = useRef(null)
   const drawRef = useRef(null)
 
-  const { scrollY } = useScroll()
-  const y = useSpring(scrollY, { stiffness: 220, damping: 36, mass: 0.5, restDelta: 0.5 })
-  useMotionValueEvent(y, 'change', (v) => drawRef.current?.(v))
+  const y = useSmoothScroll((v) => drawRef.current?.(v))
 
   useLayoutEffect(() => {
     const wrap = wrapRef.current
@@ -179,10 +171,11 @@ const OpeningStory = () => {
 
       // --- Menu and side rail follow the scene's colours
       let scene = 'coffee'
-      if (raw > m.end + 8) scene = 'paper'
+      if (raw > m.end + 8) scene = 'deep'
       else if (dive < 0.72) scene = 'hero'
       else if (sky > 0.6) scene = 'harbour'
-      if (root.dataset.scene !== scene) root.dataset.scene = scene
+      // Further down, <Signal> takes over
+      if (raw < m.end + H - 60 && root.dataset.scene !== scene) root.dataset.scene = scene
     }
     drawRef.current = draw
 
@@ -211,31 +204,21 @@ const OpeningStory = () => {
   }
 
   return (
-    <>
-      <div ref={wrapRef} className="story">
-        <span id="hero" className="story__mark story__mark--hero" data-index="0" />
-        <span className="story__mark story__mark--about" data-index="1" />
-        <span id="about" className="story__anchor" />
+    <div ref={wrapRef} className="story">
+      <span id="hero" className="story__mark story__mark--hero" data-index="0" />
+      <span className="story__mark story__mark--about" data-index="1" />
+      <span id="about" className="story__anchor" />
 
-        <div ref={stageRef} className="story__stage">
-          <CupScene ref={cupRef} />
-          <section ref={heroRef} className="hero hero--story" aria-label="Introduction" onFocus={showHero}>
-            <HeroContent />
-          </section>
-          <section ref={aboutRef} className="about-scene" aria-label="About">
-            <AboutContent photoRef={photoRef} />
-          </section>
-        </div>
+      <div ref={stageRef} className="story__stage">
+        <CupScene ref={cupRef} />
+        <section ref={heroRef} className="hero hero--story" aria-label="Introduction" onFocus={showHero}>
+          <HeroContent />
+        </section>
+        <section ref={aboutRef} className="about-scene" aria-label="About">
+          <AboutContent photoRef={photoRef} />
+        </section>
       </div>
-
-      <div className="shore" aria-hidden="true">
-        <svg viewBox="0 0 1440 150" preserveAspectRatio="none">
-          <path className="shore__wet" d="M0 0H1440V96Q1260 150 1040 112T640 118T250 110T0 132Z" />
-          <path className="shore__foam" d="M0 0H1440V78Q1260 132 1040 94T640 100T250 92T0 114Z" />
-          <path className="shore__water" d="M0 0H1440V68Q1260 122 1040 84T640 90T250 82T0 104Z" />
-        </svg>
-      </div>
-    </>
+    </div>
   )
 }
 

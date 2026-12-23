@@ -1,15 +1,44 @@
 import { FEATURED_PROJECT, PROJECTS } from '../data/content'
+import { useCalmMode } from '../hooks/useCalmMode'
 import { stagger, useReveal } from '../hooks/useReveal'
+import Decode from '../story/Decode'
+import { laptopScene } from '../story/scenes'
+import { useScrollScene } from '../story/useScrollScene'
 
 const total = String(PROJECTS.length + 1).padStart(2, '0')
 
-const ProjectRow = ({ project, style }) => {
+const Laptop = () => (
+  <div className="laptop-intro" aria-hidden="true">
+    <div className="pin">
+      <div className="laptop">
+        <div className="laptop__body">
+          <div className="laptop__base">
+            <div className="laptop__keys" />
+            <div className="laptop__pad" />
+          </div>
+          <div className="laptop__lid">
+            <div className="laptop__back">K</div>
+            <div className="laptop__screen">
+              <p className="laptop__line" data-text="> open selected-work" />
+              <p className="laptop__line" data-text={`> ${PROJECTS.length + 1} projects found`} />
+              <p className="laptop__line" data-text="> loading nyaayvaad…" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+)
+
+const ProjectRow = ({ project, style, calm }) => {
   const content = (
     <>
       <div className="project-row__main">
         <span className="project-row__tag">{project.tags}</span>
         <div>
-          <div className="project-row__title">{project.title}</div>
+          <div className="project-row__title">
+            {calm ? project.title : <Decode text={project.title} />}
+          </div>
           <div className="project-row__sub">
             {project.subtitle}
             {project.download ? ` · ${project.download}` : ''}
@@ -46,12 +75,20 @@ const ProjectRow = ({ project, style }) => {
 
 const Projects = () => {
   const [ref, revealed] = useReveal()
+  const calm = useCalmMode()
+  const sceneRef = useScrollScene(laptopScene, !calm)
 
   return (
-    <section id="projects" className="section">
+    <section
+      ref={sceneRef}
+      className={calm ? '' : 'tone tone--screen'}
+      data-tone="screen"
+      data-index="3"
+    >
+      {!calm && <Laptop />}
+      <div id="projects" className="section">
       <div
         ref={ref}
-        data-index="3"
         className={`wrap reveal${revealed ? ' is-in' : ''}`}
       >
         <p className="eyebrow">
@@ -61,6 +98,11 @@ const Projects = () => {
         <h2 className="h2">Projects.</h2>
 
         <article className={`featured reveal${revealed ? ' is-in' : ''}`}>
+          {!calm && (
+            <div className="featured__bar" aria-hidden="true">
+              nyaayvaad.jsx
+            </div>
+          )}
           <div className="featured__count">01 / {total}</div>
           <span className="featured__badge">Featured build</span>
 
@@ -103,6 +145,7 @@ const Projects = () => {
             <ProjectRow
               key={project.title}
               project={project}
+              calm={calm}
               style={{
                 className: `project-row reveal${revealed ? ' is-in' : ''}`,
                 style: stagger(i + 1),
@@ -110,6 +153,7 @@ const Projects = () => {
             />
           ))}
         </div>
+      </div>
       </div>
     </section>
   )

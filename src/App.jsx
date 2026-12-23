@@ -4,6 +4,7 @@ import ScrollRail from './components/ScrollRail'
 import Hero from './components/Hero'
 import About from './components/About'
 import OpeningStory from './story/OpeningStory'
+import Signal from './story/Signal'
 import { useCalmMode } from './hooks/useCalmMode'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
@@ -43,6 +44,8 @@ function App() {
         <Education />
         <Contact />
       </main>
+
+      {!calm && <Signal />}
 
       <Footer />
     </div>

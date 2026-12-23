@@ -25,36 +25,36 @@ const ARMS = [
 const rest = cupShape(PHI_REST)
 
 /** Full-stage drawing surface; `poseCup` moves the camera by editing `data-p` parts. */
-const CupScene = ({ ref, className = '', ...props }) => (
+const CupScene = ({ ref, className = '', ns = 'cup', ...props }) => (
   <svg ref={ref} className={`cup-scene ${className}`} aria-hidden="true" {...props}>
     <defs>
-      <clipPath id="cup-wall">
+      <clipPath id={`${ns}-wall`}>
         <path data-p="clip" d={rest.wall} />
       </clipPath>
-      <clipPath id="cup-inner">
+      <clipPath id={`${ns}-inner`}>
         <ellipse data-p="innerClip" rx="142" ry={rest.innerRy} />
       </clipPath>
-      <linearGradient id="cup-shade" gradientUnits="userSpaceOnUse" x1={-RIM} y1="0" x2={RIM} y2="0">
+      <linearGradient id={`${ns}-shade`} gradientUnits="userSpaceOnUse" x1={-RIM} y1="0" x2={RIM} y2="0">
         <stop offset="0" stopColor="#5a3a26" stopOpacity=".2" />
         <stop offset=".28" stopColor="#5a3a26" stopOpacity="0" />
         <stop offset=".6" stopColor="#5a3a26" stopOpacity=".02" />
         <stop offset="1" stopColor="#5a3a26" stopOpacity=".3" />
       </linearGradient>
-      <radialGradient id="coffee" gradientUnits="userSpaceOnUse" cx="0" cy="0" r={COFFEE_R + 2}>
+      <radialGradient id={`${ns}-coffee`} gradientUnits="userSpaceOnUse" cx="0" cy="0" r={COFFEE_R + 2}>
         <stop offset=".84" stopColor="#2a1810" />
         <stop offset=".95" stopColor="#6e4224" />
         <stop offset="1" stopColor="#c08a55" />
       </radialGradient>
-      <radialGradient id="cup-shadow">
+      <radialGradient id={`${ns}-shadow`}>
         <stop offset="0" stopColor="#18171c" stopOpacity=".26" />
         <stop offset="1" stopColor="#18171c" stopOpacity="0" />
       </radialGradient>
     </defs>
 
     <g data-p="root">
-      <ellipse data-p="shadow" cx="26" cy={rest.shadowY} rx="170" ry="34" fill="url(#cup-shadow)" />
+      <ellipse data-p="shadow" cx="26" cy={rest.shadowY} rx="170" ry="34" fill={`url(#${ns}-shadow)`} />
       <path data-p="wall" d={rest.wall} fill="#fffdf8" stroke="#18171c" strokeOpacity=".55" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
-      <g data-p="artClip" clipPath="url(#cup-wall)">
+      <g data-p="artClip" clipPath={`url(#${ns}-wall)`}>
         <g data-p="art" transform={rest.art}>
           <rect data-p="sky" x="-170" y="0" width="340" height="420" fill="#fbe6cb" style={{ opacity: 0 }} />
           <g data-p="mono">
@@ -66,17 +66,17 @@ const CupScene = ({ ref, className = '', ...props }) => (
               K
             </text>
           </g>
-          <Harbour />
+          <Harbour ns={ns} />
         </g>
       </g>
-      <path data-p="shade" d={rest.wall} fill="url(#cup-shade)" />
+      <path data-p="shade" d={rest.wall} fill={`url(#${ns}-shade)`} />
 
       <ellipse data-p="lip" rx={RIM} cy={rest.lipY} ry={rest.rimRy} fill="#e9dcc8" stroke="#18171c" strokeOpacity=".4" strokeWidth="1" />
       <ellipse data-p="rim" rx={RIM} ry={rest.rimRy} fill="#fffdf8" stroke="#18171c" strokeOpacity=".55" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
       <ellipse data-p="inner" rx="142" ry={rest.innerRy} fill="#e4d0b4" />
-      <g clipPath="url(#cup-inner)">
+      <g clipPath={`url(#${ns}-inner)`}>
         <g data-p="coffee" transform={rest.coffee}>
-          <circle r={COFFEE_R + 2} fill="url(#coffee)" />
+          <circle r={COFFEE_R + 2} fill={`url(#${ns}-coffee)`} />
           <g data-p="swirl" style={{ opacity: 0.9 }}>
             {ARMS.map((arm) => (
               <path key={arm.fill} d={arm.d} fill={arm.fill} />

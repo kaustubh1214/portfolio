@@ -34,8 +34,8 @@ const ARCHES = [-41, -24, 24, 41]
 const arch = (cx, half, spring, base) =>
   `M${cx - half} ${base}V${spring}A${half} ${half} 0 0 1 ${cx + half} ${spring}V${base}Z`
 
-const Arcade = () => (
-  <g id="arcade">
+const Arcade = ({ id }) => (
+  <g id={id}>
     {/* wings */}
     <rect x="-51" y="218" width="102" height="28" fill="#f0c6a4" />
     <rect x="-53" y="215.5" width="106" height="3.4" fill="#b5482e" />
@@ -88,10 +88,10 @@ const RIPPLES = Array.from({ length: 46 }, (_, i) => {
   return { x, y, w: 3 + ((i * 13) % 9) + (y - 254) * 0.06 }
 })
 
-const Harbour = () => (
+const Harbour = ({ ns }) => (
   <g>
     <defs>
-      <linearGradient id="water" gradientUnits="userSpaceOnUse" x1="0" y1="249" x2="0" y2="298">
+      <linearGradient id={`${ns}-water`} gradientUnits="userSpaceOnUse" x1="0" y1="249" x2="0" y2="298">
         <stop offset="0" stopColor="#4aa79b" />
         <stop offset="1" stopColor="#1f6f6d" />
       </linearGradient>
@@ -129,11 +129,11 @@ const Harbour = () => (
     <Palm x={63} y={247} h={36} lean={4} size={0.95} />
     <Palm x={-97} y={247} h={30} lean={-3} size={0.85} />
 
-    <Arcade />
+    <Arcade id={`${ns}-arcade`} />
 
     {/* water, with a curved edge that follows the base of the cup */}
-    <path d="M-160 249H160V326Q0 382 -160 326Z" fill="url(#water)" />
-    <use href="#arcade" transform="translate(0 440) scale(1 -.76)" opacity=".2" />
+    <path d="M-160 249H160V326Q0 382 -160 326Z" fill={`url(#${ns}-water)`} />
+    <use href={`#${ns}-arcade`} transform="translate(0 440) scale(1 -.76)" opacity=".2" />
     <g className="ripples" stroke="#c9ebdf" strokeWidth=".7" strokeLinecap="round" opacity=".55">
       {RIPPLES.map(({ x, y, w }) => (
         <path key={`${x}:${y}`} d={`M${x} ${y}h${w.toFixed(1)}`} />

@@ -1,16 +1,40 @@
-import { RESPONSIBILITIES } from '../data/content'
+import { EXPERIENCE, RESPONSIBILITIES } from '../data/content'
+import { useCalmMode } from '../hooks/useCalmMode'
 import { stagger, useReveal } from '../hooks/useReveal'
-
-const STACK = ['React', 'Node.js', 'FastAPI', 'MongoDB', 'MySQL', 'PostgreSQL']
+import { tunnelScene } from '../story/scenes'
+import { useScrollScene } from '../story/useScrollScene'
 
 const Experience = () => {
   const [ref, revealed] = useReveal()
+  const calm = useCalmMode()
+  const sceneRef = useScrollScene(tunnelScene, !calm)
 
   return (
-    <section id="experience" className="section">
+    <section
+      ref={sceneRef}
+      className={calm ? '' : 'tone tone--ink'}
+      data-tone="ink"
+      data-index="4"
+    >
+      {!calm && (
+        <>
+          <div className="scene-bg" aria-hidden="true">
+            <canvas />
+          </div>
+          <div className="tunnel" aria-hidden="true">
+            <div className="pin">
+              {RESPONSIBILITIES.map((item) => (
+                <span key={item.title} className="tunnel__word">
+                  {item.title}
+                </span>
+              ))}
+            </div>
+          </div>
+        </>
+      )}
+      <div id="experience" className="section">
       <div
         ref={ref}
-        data-index="4"
         className={`wrap reveal${revealed ? ' is-in' : ''}`}
       >
         <p className="eyebrow">
@@ -22,17 +46,13 @@ const Experience = () => {
         <div className="exp">
           <div className="exp__head">
             <div>
-              <h3 className="exp__company">Ikshvaku Solutions</h3>
-              <p className="exp__role accent-italic">Full-Stack Developer</p>
+              <h3 className="exp__company">{EXPERIENCE.company}</h3>
+              <p className="exp__role accent-italic">{EXPERIENCE.role}</p>
             </div>
-            <span className="pill">2+ Years · Professional Experience</span>
+            <span className="pill">{EXPERIENCE.period}</span>
           </div>
 
-          <p className="exp__desc">
-            Working across full-stack development, APIs and databases — building and maintaining
-            production-grade applications, with a focus on performance optimization and features real
-            clients depend on.
-          </p>
+          <p className="exp__desc">{EXPERIENCE.desc}</p>
 
           <div className="exp__grid">
             {RESPONSIBILITIES.map((item, i) => (
@@ -48,13 +68,14 @@ const Experience = () => {
           </div>
 
           <div className="tag-row">
-            {STACK.map((tech) => (
+            {EXPERIENCE.stack.map((tech) => (
               <span key={tech} className="pill">
                 {tech}
               </span>
             ))}
           </div>
         </div>
+      </div>
       </div>
     </section>
   )

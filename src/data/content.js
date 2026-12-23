@@ -19,32 +19,48 @@ export const SECTION_LABELS = [
 export const SKILL_CATEGORIES = [
   {
     name: 'Frontend',
-    skills: ['React', 'Next.js', 'JavaScript', 'Tailwind CSS', 'HTML5', 'CSS3', 'Flutter'],
+    skills: ['React.js', 'JavaScript (ES6+)', 'TypeScript', 'Tailwind CSS', 'HTML5', 'CSS3', 'Flutter'],
   },
   {
     name: 'Backend',
-    skills: ['Node.js', 'Express.js', 'FastAPI', 'Python'],
+    skills: ['Node.js', 'Express.js', 'FastAPI', 'Python', 'PHP', 'Java', 'REST APIs'],
+  },
+  {
+    name: 'AI / ML',
+    skills: [
+      'OpenAI APIs',
+      'Hugging Face APIs',
+      'Generative AI',
+      'AI Chatbots',
+      'AI Automation',
+      'NLP',
+      'Prompt Engineering',
+    ],
   },
   {
     name: 'Databases',
-    skills: ['MongoDB', 'MySQL', 'PostgreSQL'],
+    skills: ['PostgreSQL', 'MySQL', 'MongoDB', 'Supabase', 'Firebase', 'Redis'],
   },
   {
-    name: 'Tools & DevOps',
-    skills: ['Git', 'GitHub', 'Docker', 'Vercel', 'Postman', 'Figma'],
+    name: 'E-commerce & CMS',
+    skills: ['Shopify', 'WordPress'],
+  },
+  {
+    name: 'Tools & Platforms',
+    skills: ['Git & GitHub', 'Docker', 'AWS', 'n8n', 'Claude Code', 'Postman', 'Figma', 'Linux'],
   },
 ]
 
 export const FEATURED_PROJECT = {
-  title: 'Nyaayvaad',
-  subtitle: 'AI-Powered Legal Assistance Platform',
+  title: 'NyaayVaad',
+  subtitle: 'AI Legal Assistant',
   description:
-    'A conversational AI system where users describe an incident and get lawyer-like guidance — the assistant asks intelligent follow-up questions, structures the case details, and generates professional legal documents.',
-  tech: ['React', 'FastAPI', 'Node.js', 'MongoDB'],
+    'A conversational AI platform that helps people with common legal needs. Users describe what happened, the assistant asks follow-up questions, and it turns the conversation into structured legal documents.',
+  tech: ['React.js', 'FastAPI'],
   points: [
-    'AI-powered legal consultation',
+    'Conversational legal guidance',
     'Intelligent follow-up questions',
-    'Structured case data collection',
+    'FastAPI backend with AI orchestration',
     'Automated document generation',
   ],
   url: null,
@@ -52,22 +68,62 @@ export const FEATURED_PROJECT = {
 
 export const PROJECTS = [
   {
-    title: 'Travel To Revel',
-    subtitle: 'Travel & tourism website',
-    tags: 'WordPress',
-    url: null,
+    title: 'Insurance Data Retrieval',
+    subtitle: 'Automated a PAN verification workflow that used to need three people. In production at a life insurer',
+    tags: 'AI Automation',
+    ai: true,
   },
   {
-    title: 'Just Fine Love Jewellery',
-    subtitle: 'Luxury e-commerce store',
+    title: 'SprintCart',
+    subtitle: 'Multi-service business platform with Pari AI, an assistant that can act on products and services',
+    tags: 'React · FastAPI · OpenAI',
+    ai: true,
+  },
+  {
+    title: 'AI Resume Screening',
+    subtitle: 'Reads resumes, stores candidate details and matches them to job descriptions',
+    tags: 'Python · Hugging Face',
+    ai: true,
+  },
+  {
+    title: 'BOQ & Material Management',
+    subtitle: 'Mobile-first stock, site requests and reports for a construction company, with an Android app',
+    tags: 'React · FastAPI · PostgreSQL',
+  },
+  {
+    title: 'Channel Partner Platform',
+    subtitle: 'Referrals, site visits, bookings and commissions for a real estate developer',
+    tags: 'React · FastAPI · Flutter',
+  },
+  {
+    title: '26 Retails',
+    subtitle: 'Affiliate and influencer commerce platform. Currently in progress',
+    tags: 'E-commerce',
+  },
+  {
+    title: 'BeautyBarn',
+    subtitle: 'E-commerce analytics dashboard for a beauty retailer',
+    tags: 'React · Analytics',
+  },
+  {
+    title: 'Real-Time Chat',
+    subtitle: 'Live messaging with sign-in and message history',
+    tags: 'React · Supabase',
+  },
+  {
+    title: 'Just Fine Love',
+    subtitle: 'Jewellery e-commerce store',
     tags: 'Shopify',
-    url: null,
+  },
+  {
+    title: 'Travel to Revel',
+    subtitle: 'Travel blog and portal',
+    tags: 'WordPress',
   },
   {
     title: 'YoloGaming',
     subtitle: 'Gaming content platform',
     tags: 'WordPress',
-    url: null,
   },
   {
     title: 'Kash Flow',
@@ -79,47 +135,74 @@ export const PROJECTS = [
   },
 ]
 
+export const STATS = [
+  { num: '2022', label: 'Building since' },
+  { num: String(PROJECTS.length + 1), label: 'Projects built' },
+  // + 1 for the featured project, which is AI too
+  { num: String(PROJECTS.filter((p) => p.ai).length + 1), label: 'Powered by AI' },
+]
+
+export const EXPERIENCE = {
+  company: 'Binary Stitch',
+  role: 'Software Developer / Techno-Functional Developer',
+  period: '2022 – Present',
+  desc: 'I joined part-time during my MCA and stayed on after completing it. I work on both sides of a project: building full-stack and AI applications, and working directly with clients from the first requirement to delivery.',
+  stack: [
+    'React.js',
+    'Node.js',
+    'FastAPI',
+    'Python',
+    'PHP',
+    'OpenAI APIs',
+    'Hugging Face',
+    'PostgreSQL',
+    'MongoDB',
+    'Shopify',
+    'WordPress',
+  ],
+}
+
 export const RESPONSIBILITIES = [
   {
     title: 'Full-stack development',
-    desc: 'Building complete web applications from frontend to backend.',
+    desc: 'Building and maintaining web apps and APIs, plus custom Shopify and WordPress stores.',
   },
   {
-    title: 'API & database design',
-    desc: 'Designing RESTful APIs and optimizing database schemas.',
+    title: 'AI & automation',
+    desc: 'Assistants, document processing, resume analysis and business process automation.',
   },
   {
-    title: 'Performance optimization',
-    desc: 'Improving application performance for better UX.',
+    title: 'Client solutions',
+    desc: 'Requirement gathering, solution discussions, technical sales and client pitching.',
   },
   {
-    title: 'Client features',
-    desc: 'Shipping features against real client requirements.',
+    title: 'Project delivery',
+    desc: 'Coordinating teams and resources, resolving issues, and handling compliance and NDAs.',
   },
 ]
 
 export const EDUCATION = [
   {
     degree: 'Master of Computer Applications (MCA)',
-    institution: 'S.P.I.T. College, Mumbai',
+    institution: 'Sardar Patel Institute of Technology, Mumbai',
     period: 'Completed',
     desc: 'Advanced studies in software development, AI/ML and system design.',
   },
   {
     degree: 'Bachelor of Commerce (B.Com)',
-    institution: 'St. Gonsalo Garcia College, Mumbai',
+    institution: 'St. Gonsalo Garcia College, Vasai',
     period: 'Completed',
     desc: 'Foundation in commerce and business principles alongside computer fundamentals.',
   },
   {
     degree: 'Higher Secondary Certificate (HSC)',
-    institution: 'New English School, Mumbai',
+    institution: 'New English School',
     period: 'Completed',
     desc: 'Higher secondary education, commerce stream.',
   },
   {
     degree: 'Secondary School Certificate (SSC)',
-    institution: 'New English School, Mumbai',
+    institution: 'New English School',
     period: 'Completed',
     desc: 'Secondary education with strong academic performance.',
   },
@@ -135,5 +218,5 @@ export const CONTACT = {
   email: 'kpshinde2003@gmail.com',
   phone: '+91 98236 43294',
   phoneHref: 'tel:+919823643294',
-  location: 'Vasai, Mumbai, India',
+  location: 'Vasai, Maharashtra, India',
 }

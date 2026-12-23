@@ -1,14 +1,29 @@
 import { SKILL_CATEGORIES } from '../data/content'
+import { useCalmMode } from '../hooks/useCalmMode'
 import { stagger, useReveal } from '../hooks/useReveal'
+import { networkScene } from '../story/scenes'
+import { useScrollScene } from '../story/useScrollScene'
 
 const marqueeText = SKILL_CATEGORIES.flatMap((c) => c.skills).join('   /   ')
 const toolCount = SKILL_CATEGORIES.reduce((n, c) => n + c.skills.length, 0)
 
 const Skills = () => {
   const [ref, revealed] = useReveal()
+  const calm = useCalmMode()
+  const sceneRef = useScrollScene(networkScene, !calm)
 
   return (
-    <section id="skills" className="section">
+    <section
+      ref={sceneRef}
+      id="skills"
+      className={`section${calm ? '' : ' tone tone--deep'}`}
+      data-tone="deep"
+    >
+      {!calm && (
+        <div className="scene-bg" aria-hidden="true">
+          <canvas />
+        </div>
+      )}
       <div
         ref={ref}
         data-index="2"
@@ -27,7 +42,7 @@ const Skills = () => {
           {SKILL_CATEGORIES.map((cat, i) => (
             <div
               key={cat.name}
-              className={`reveal${revealed ? ' is-in' : ''}`}
+              className={`skills__group reveal${revealed ? ' is-in' : ''}`}
               style={stagger(i)}
             >
               <h3 className="skills__heading">{cat.name}</h3>

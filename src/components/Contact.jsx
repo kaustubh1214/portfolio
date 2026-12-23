@@ -1,12 +1,18 @@
 import { useState } from 'react'
 import emailjs from '@emailjs/browser'
 import { CONTACT, SOCIALS } from '../data/content'
+import { useCalmMode } from '../hooks/useCalmMode'
 import { useReveal } from '../hooks/useReveal'
+import CupScene from '../story/CupScene'
+import { refillScene } from '../story/scenes'
+import { useScrollScene } from '../story/useScrollScene'
 
 const EMPTY_FORM = { name: '', email: '', subject: '', message: '' }
 
 const Contact = () => {
   const [ref, revealed] = useReveal()
+  const calm = useCalmMode()
+  const sceneRef = useScrollScene(refillScene, !calm)
   const [formData, setFormData] = useState(EMPTY_FORM)
   const [status, setStatus] = useState({ type: '', message: '' })
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -66,10 +72,27 @@ const Contact = () => {
   }
 
   return (
-    <section id="contact" className="section">
+    <section
+      ref={sceneRef}
+      className={calm ? '' : 'finale'}
+      data-tone="paper"
+      data-index="6"
+    >
+      {!calm && (
+        <div className="finale__stage" aria-hidden="true">
+          <div className="pin">
+            <CupScene ns="refill" />
+            <div className="refill">
+              <span>{'10110100101101001011010010110100'}</span>
+              <span>{'01101001011100101101001011100101'}</span>
+              <span>{'11010010110100111010010110100111'}</span>
+            </div>
+          </div>
+        </div>
+      )}
+      <div id="contact" className="section">
       <div
         ref={ref}
-        data-index="6"
         className={`wrap reveal${revealed ? ' is-in' : ''}`}
       >
         <p className="eyebrow">
@@ -196,6 +219,7 @@ const Contact = () => {
             </button>
           </form>
         </div>
+      </div>
       </div>
     </section>
   )

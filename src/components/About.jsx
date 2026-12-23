@@ -1,10 +1,5 @@
+import { STATS } from '../data/content'
 import { useReveal } from '../hooks/useReveal'
-
-const STATS = [
-  { num: '2+', label: 'Years of experience' },
-  { num: '5', label: 'Products shipped' },
-  { num: '6', label: 'Core technologies' },
-]
 
 export const AboutContent = ({ photoRef }) => (
   <>
@@ -33,17 +28,16 @@ export const AboutContent = ({ photoRef }) => (
       <div className="about__body">
         <h2 className="h2">Crafting products with intent.</h2>
         <p>
-          I&apos;m an MCA graduate from S.P.I.T. College, Mumbai, with a deep interest in
-          building products that solve real-world problems.
+          I&apos;m a software developer with an MCA from Sardar Patel Institute of Technology,
+          Mumbai. I build full-stack web apps, AI tools and automations that businesses use.
         </p>
         <p>
-          With 2+ years of professional experience at Ikshvaku Solutions, I&apos;ve worked across
-          full-stack development, APIs, databases and performance optimization — shipping
-          features real users depend on.
+          At Binary Stitch I also work directly with clients: gathering requirements, shaping the
+          technical solution, pitching it and seeing it through to delivery.
         </p>
         <p>
-          My toolkit spans the MERN stack, FastAPI and Node.js, and I&apos;m increasingly drawn
-          to AI integration — building intelligent systems that make a genuine difference.
+          My everyday toolkit is React, Node.js, FastAPI and Python, with OpenAI and Hugging Face
+          APIs. Right now I&apos;m going deeper into AI/ML and intelligent automation.
         </p>
 
         <div className="stats">

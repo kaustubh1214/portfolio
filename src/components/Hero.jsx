@@ -17,7 +17,7 @@ export const HeroContent = () => (
         <br />
         to work
         <br />
-        2026
+        2027
       </div>
     </div>
 
@@ -39,9 +39,9 @@ export const HeroContent = () => (
         </h1>
 
         <p className="hero__desc hero-up" style={{ animationDelay: '.2s' }}>
-          MCA graduate from S.P.I.T. College, Mumbai, with 2+ years of professional experience
-          building production-ready applications. I craft solutions with the MERN stack, FastAPI,
-          and a growing focus on AI integration.
+          Software developer at Binary Stitch, building full-stack web apps, AI assistants and
+          business automation with React, Node.js, FastAPI and Python, and working directly with
+          clients from first idea to delivery.
         </p>
 
         <div className="hero__actions hero-up" style={{ animationDelay: '.28s' }}>
@@ -58,9 +58,9 @@ export const HeroContent = () => (
         </div>
 
         <div className="hero__meta hero-up" style={{ animationDelay: '.36s' }}>
-          <span>Vasai, Mumbai, India</span>
+          <span>Vasai, Maharashtra, India</span>
           <span aria-hidden="true">·</span>
-          <span>MCA @ S.P.I.T. College</span>
+          <span>MCA, S.P.I.T. Mumbai</span>
           <span aria-hidden="true">·</span>
           <span>Open to opportunities</span>
         </div>

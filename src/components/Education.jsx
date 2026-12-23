@@ -1,11 +1,21 @@
 import { EDUCATION } from '../data/content'
+import { useCalmMode } from '../hooks/useCalmMode'
 import { stagger, useReveal } from '../hooks/useReveal'
+import { historyScene } from '../story/scenes'
+import { useScrollScene } from '../story/useScrollScene'
 
 const Education = () => {
   const [ref, revealed] = useReveal()
+  const calm = useCalmMode()
+  const sceneRef = useScrollScene(historyScene, !calm)
 
   return (
-    <section id="education" className="section">
+    <section
+      ref={sceneRef}
+      id="education"
+      className={`section${calm ? '' : ' tone tone--plum'}`}
+      data-tone="plum"
+    >
       <div
         ref={ref}
         data-index="5"
@@ -17,7 +27,7 @@ const Education = () => {
         </p>
         <h2 className="h2">Foundations.</h2>
 
-        <div>
+        <div className="edu-list">
           {EDUCATION.map((item, i) => (
             <div
               key={item.degree}
@@ -25,6 +35,11 @@ const Education = () => {
               style={stagger(i)}
             >
               <div className={`edu-row__period${item.current ? ' is-current' : ''}`}>
+                {!calm && (
+                  <span className="edu-row__tag" aria-hidden="true">
+                    {i === 0 ? 'HEAD → v4' : `v${EDUCATION.length - i}`}
+                  </span>
+                )}
                 {item.period}
               </div>
               <div className="edu-row__body">
