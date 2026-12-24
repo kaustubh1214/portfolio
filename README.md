@@ -1,16 +1,19 @@
-# React + Vite
+# Kaustubh Shinde: portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A one-page portfolio told as a scroll-driven story: you fall into a cup of coffee, travel through a picture, a neural network, a laptop and a tunnel of code, and come back out of the same cup.
 
-Currently, two official plugins are available:
+Live: https://portfolio-kohl-theta-o7czir1mdg.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```
+npm install
+npm run dev
+```
 
-## React Compiler
+Built with React, Vite, framer-motion and plain CSS.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Guides
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- [AGENTS.md](AGENTS.md): start here, for AI agents and new developers
+- [docs/STORY-MODE.md](docs/STORY-MODE.md): the scroll story, UI/UX and motion rules
+- [docs/CONTEXT.md](docs/CONTEXT.md): background, structure and decisions
+- [docs/HANDOFF.md](docs/HANDOFF.md): current state, open items and common tasks
