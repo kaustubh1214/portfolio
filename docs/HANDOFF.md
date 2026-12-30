@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 24 December 2026. Update this file whenever you finish a piece of work.
+Last updated: 30 December 2026. Update this file whenever you finish a piece of work.
 
 ## Current state
 
@@ -24,7 +24,7 @@ Last updated: 24 December 2026. Update this file whenever you finish a piece of 
 
 - **Branch.** The story was built on `scroll-story` and pushed to `main`. Start new work from `main`.
 - **First load on a slow computer** can pause for a moment while the browser prepares graphics. It also happened before the lower scenes were added. Measure on a production build (`npm run build`, then `npm run preview`), not the dev server, and compare with the live site before blaming a change.
-- **`public/KashFlow.apk` is about 79 MB.** It is a real download linked from the Kash Flow project. It makes cloning and building slower. Do not delete it without asking.
+- **`public/KashFlow.apk` is about 33 MB** (version 0.2.0, app id `app.kashflow`). It is a real download linked from the KashFlow project. Do not delete it without asking. To update it, replace the file and keep the name. GitHub refuses files over 100 MB.
 - **`public/resume.pdf` is the website's own copy.** The owner's master file is kept elsewhere and may differ. Ask for the latest one before replacing it.
 - **Leftovers, not used by the page:** `public/kaustubh2.jpg`, `public/vite.svg`, `src/assets/react.svg`, and the `react-icons` and Tailwind packages. Harmless; ask before removing.
 - **On refresh the page goes to the top** and clears any `#section` from the address. This is on purpose, in `App.jsx`. It also means a shared link such as `/#projects` opens at the top.

@@ -126,9 +126,9 @@ export const PROJECTS = [
     tags: 'WordPress',
   },
   {
-    title: 'Kash Flow',
-    subtitle: 'Personal expense tracker',
-    tags: 'Flutter · SQLite',
+    title: 'KashFlow',
+    subtitle: 'Expense tracker that fills itself in from bank SMS and UPI alerts',
+    tags: 'Flutter · Kotlin · FastAPI',
     url: '/KashFlow.apk',
     download: 'APK download',
     cta: 'Download ↓',
